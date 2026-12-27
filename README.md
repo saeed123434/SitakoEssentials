@@ -1,24 +1,26 @@
-# SitakoEssentials
+<div dir="rtl">
 
-> All-in-one Survival Essentials for Paper 1.20.1 — Vault Economy, clickable TPA, Homes GUI, Back history, Flight + Trails, Warps, and Mail.
+# SitakoEssentials 🇮🇷
 
-**Version:** `1.0.0` · **Platform:** `Paper 1.20+` · **Java:** `17+` · **Source Files:** `21 main / 1 test`
+> مجموعه کامل اسنشالز سروایول برای Paper 1.20.1 — اقتصاد Vault، سیستم TPA کلیکی، منوی Home، تاریخچه Back، پرواز با افکت و وارپ
+
+**نسخه:** `1.0.0` · **پلتفرم:** `Paper 1.20+` · **جاوا:** `17+` · **فایل‌های سورس:** `21 اصلی / 1 تست`
 
 ---
 
-## How It Works
+## نحوه کارکرد پلاگین
 
-Serves as the core Survival utility and Vault economy provider for TakoMC. Bundles clickable `/tpa`/`/tpahere` requests, interactive Homes & Warps GUIs, multi-step `/back` history, safe flight with cosmetic trails, offline mail, and everyday survival utilities in one lightweight plugin.
+هسته اصلی امکانات سروایول و تأمین‌کننده اقتصاد Vault برای سرور است. شامل سیستم درخواست تلپورت کلیکی (`/tpa`, `/tpahere`)، منوهای گرافیکی Homes و Warps، تاریخچه چندمرحله‌ای `/back`، پرواز امن همراه با تریل، ایمیل درون‌گیم و ابزارهای روزمره سروایول در یک پلاگین سبک و بهینه.
 
-## Key Features
+## ویژگی‌های کلیدی
 
-- Built-in Vault Economy provider with pay/balance/eco commands.
-- Clickable MiniMessage TPA suite (`/tpa`, `/tpahere`, `/tpaccept`, `/tpdeny`, `/tptoggle`, `/tpauto`).
-- Interactive Homes GUI, Warps, multi-history `/back`, safe flight + trails, and player mail.
+- ارائه‌دهنده رسمی اقتصاد Vault با سیستم انتقال و مدیریت پول.
+- درخواست‌های تلپورت کلیکی MiniMessage (`/tpa`, `/tpaccept`, `/tpdeny`, `/tptoggle`, `/tpauto`).
+- منوی گرافیکی خانه‌ها (Homes)، وارپ‌ها، `/back` چندمرحله‌ای، پرواز با افکت و نامه آفلاین.
 
-## Commands
+## دستورات (Commands)
 
-| Command | Usage | Description |
+| دستور | نحوه استفاده | توضیح |
 | :--- | :--- | :--- |
 | `/tpa` | `/tpa <player>` | Request to teleport to another player |
 | `/tpahere` | `/tpahere <player>` | Request another player to teleport to you |
@@ -29,9 +31,9 @@ Serves as the core Survival utility and Vault economy provider for TakoMC. Bundl
 | `/tptoggle` | `/tptoggle` | Toggle incoming teleport requests on or off |
 | `/tpauto` | `/tpauto` | Toggle auto-accepting incoming teleport requests |
 
-## Permissions
+## دسترسی‌ها (Permissions)
 
-| Permission Node | Default | Description |
+| نود دسترسی | پیش‌فرض | توضیح |
 | :--- | :---: | :--- |
 | `sitakoessentials.*` | `op` | Full SitakoEssentials access |
 | `sitakoessentials.admin` | `op` | — |
@@ -53,29 +55,30 @@ Serves as the core Survival utility and Vault economy provider for TakoMC. Bundl
 | `sitakoessentials.delhome` | `true` | — |
 | `sitakoessentials.renamehome` | `true` | — |
 | `sitakoessentials.back` | `true` | — |
-| `sitakoessentials.back.ondeath` | `true` | — |
-| `sitakoessentials.back.gui` | `op` | — |
-| `sitakoessentials.balance` | `true` | — |
-| `sitakoessentials.baltop` | `true` | — |
-| `sitakoessentials.pay` | `true` | — |
-| *(+45 more)* | — | See `src/main/resources/plugin.yml` for the full permission tree |
+| *(+50 مورد دیگر)* | — | لیست کامل در `src/main/resources/plugin.yml` |
 
-## Configuration & Integrations
+## تنظیمات و پیش‌نیازها
 
-- SQLite (`data.db` / WAL mode)
-- Vault API
-- Optional integrations: `Vault`
-- `config.yml` sections: `prefix`, `migration`, `economy`, `teleport`, `homes`, `flight`, `afk`, `repair`, `heal`, `feed`, `smelt`, `skull`, `near`, `vaults`, `rules`
+- دیتابیس سبک و سریع **SQLite** (حالت WAL)
+- اتصال به **Vault API**
+- ادغام‌های اختیاری: `Vault`
+- بخش‌های `config.yml`: `prefix`، `migration`، `economy`، `teleport`، `homes`، `flight`، `afk`، `repair`، `heal`، `feed`، `smelt`، `skull`، `near`، `vaults`، `rules`
 
-## Build & Installation
+## بیلد و نصب (Build & Install)
+
+</div>
 
 ```bash
 mvn clean package
 ```
 
-1. Copy the compiled JAR from `target/` into your server's `plugins/` folder.
-2. Restart the server to generate default configuration files.
+<div dir="rtl">
+
+1. فایل `.jar` ساخته‌شده را از پوشه `target/` به پوشه `plugins/` سرور خود منتقل کنید.
+2. سرور را ری‌استارت کنید تا فایل‌های تنظیمات پیش‌فرض ساخته شوند.
 
 ---
 
-*Part of the **TakoMC / Sitako** custom Minecraft plugin suite.*
+ساخته‌شده با ❤️ توسط **saeed1234** 🇮🇷 — توسعه‌دهنده پلاگین‌های اختصاصی ماینکرفت (**TakoMC / Sitako**)
+
+</div>
