@@ -1,0 +1,114 @@
+# SitakoEssentials — Next-Gen Survival Essentials (Paper 1.20.1)
+
+prefix: "<dark_gray>[<gradient:#00E676:#FFD54F><bold>Sitako</bold></gradient><dark_gray>]</dark_gray> "
+
+# Automatic 1-time migration from plugins/Essentials/ (userdata balances + homes + warps + worth)
+migration:
+  auto-migrate-on-startup: true
+  essentials-folder: "../Essentials"
+
+# Vault Economy Configuration
+economy:
+  currency-symbol: "$"
+  currency-name-singular: "Dollar"
+  currency-name-plural: "Dollars"
+  starting-balance: 500.0
+  min-pay-amount: 1.0
+  max-balance: 1000000000000.0
+  large-pay-confirm-threshold: 50000.0
+
+# Teleport & Warmup Engine
+teleport:
+  warmup-seconds: 3
+  cancel-on-move: true
+  cancel-on-damage: true
+  show-bossbar: true
+  show-particles: true
+  safe-landing: true
+  arrival-fall-grace-seconds: 4
+  tpa-expire-seconds: 60
+  back-history-max: 5
+
+# Rank-Tiered Home Limits (matched via sitakoessentials.sethome.multiple.<tier>)
+homes:
+  default-limit: 3
+  limits:
+    default: 3
+    vip: 5
+    gang: 5
+    hero: 6
+    elite: 8
+    legend: 10
+    supreme: 12
+    god: 15
+    partner: 18
+    sponsor: 20
+    staff: 25
+
+# Flight Settings
+flight:
+  disable-on-pvp-combat: true
+  combat-lock-seconds: 12
+  disable-fall-grace-seconds: 5
+  trails-enabled: true
+
+# AFK Settings
+afk:
+  auto-afk-seconds: 300
+  broadcast: true
+  actionbar-reminder: true
+
+# Repair (/fix) Settings (cooldown bypassed by sitakoessentials.repair.nocooldown / admin)
+repair:
+  cooldown-seconds: 60
+  allow-enchanted-default: true
+
+# Heal (/heal) Settings
+heal:
+  cooldown-seconds: 60
+  block-in-combat: true
+
+# Feed (/feed, /eat) Settings
+feed:
+  cooldown-seconds: 30
+
+# Smelt (/smelt) Settings
+smelt:
+  cooldown-seconds: 30
+
+# Player Head (/head, /skull) Settings
+skull:
+  cooldown-seconds: 300
+
+# Near (/near) Settings
+near:
+  default-radius: 200
+  max-radius: 500
+
+# Player Vaults (/pv, /vault, /vaults)
+vaults:
+  max-vaults: 27
+  default-limit: 1
+  allow-shulker-boxes: true
+  blacklisted-materials: []
+  limits:
+    default: 1
+    gang: 2
+    hero: 3
+    elite: 5
+    legend: 7
+    supreme: 10
+    god: 14
+    partner: 18
+    sponsor: 22
+    streamer: 10
+    staff: 15
+
+# Server Rules (/rules)
+rules:
+  - "<gradient:#00E676:#FFD54F><bold>✦ TAKOMC SURVIVAL RULES ✦</bold></gradient>"
+  - "<gray>1.</gray> <white>No hacking, x-ray, auto-clickers, or unfair clients.</white>"
+  - "<gray>2.</gray> <white>Be respectful in chat — no toxicity, slurs, or spam.</white>"
+  - "<gray>3.</gray> <white>Do not grief claimed bases or exploit bugs/dupes.</white>"
+  - "<gray>4.</gray> <white>No advertising other servers or scamming players.</white>"
+  - "<gray>5.</gray> <white>Follow staff instructions. Enjoy <green>Play.TakoMc.net</green>!</white>"

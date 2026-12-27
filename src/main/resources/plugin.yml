@@ -1,0 +1,505 @@
+name: SitakoEssentials
+version: '1.0.0'
+main: com.sitakoessentials.SitakoEssentialsPlugin
+api-version: '1.20'
+load: STARTUP
+author: Sitako
+description: Next-Gen Survival Essentials for Paper 1.20.1 — Vault Economy, Clickable TPA, Interactive Homes GUI, Multi-History Back, Safe Flight + Trails, Warps, Mail & Utilities.
+softdepend: [Vault]
+loadbefore: [SitakoRanks, SitakoShop, SitakoSpecialItems, AuctionMaster, AuraSkills, Citizens, DeluxeMenus, DonutSell, EzChestShop, HeadDatabase, ItemEdit, PlayerWarps, PvPManager, PlaceholderAPI, eco, EcoEnchants, TradeSystem, Jobs]
+
+commands:
+  # TPA Suite
+  tpa:
+    description: Request to teleport to another player
+    aliases: [etpa, tpask]
+    usage: /tpa <player>
+  tpahere:
+    description: Request another player to teleport to you
+    aliases: [etpahere]
+    usage: /tpahere <player>
+  tpaall:
+    description: Request all online players to teleport to you
+    usage: /tpaall
+  tpaccept:
+    description: Accept a pending teleport request
+    aliases: [tpyes, etpaccept]
+    usage: /tpaccept [player]
+  tpdeny:
+    description: Deny a pending teleport request
+    aliases: [tpno, tpadeny, etpdeny]
+    usage: /tpdeny [player]
+  tpacancel:
+    description: Cancel your outgoing teleport request
+    aliases: [etpacancel]
+    usage: /tpacancel [player]
+  tptoggle:
+    description: Toggle incoming teleport requests on or off
+    aliases: [etptoggle]
+    usage: /tptoggle
+  tpauto:
+    description: Toggle auto-accepting incoming teleport requests
+    usage: /tpauto
+
+  # Homes Suite
+  home:
+    description: Teleport to a home, share a home, or open your Homes GUI
+    aliases: [ehome]
+    usage: /home [name | share <name> <player> | accept]
+  homes:
+    description: Open your interactive Homes GUI
+    aliases: [ehomes, homegui]
+    usage: /homes [player]
+  sethome:
+    description: Set a home at your current location
+    aliases: [esethome, createhome]
+    usage: /sethome [name]
+  delhome:
+    description: Delete one of your homes
+    aliases: [edelhome, remhome, rmhome]
+    usage: /delhome <name>
+  renamehome:
+    description: Rename an existing home
+    usage: /renamehome <oldName> <newName>
+
+  # Back & Direct Warps (leaves /warp and /warps to DeluxeMenus GUI!)
+  back:
+    description: Return to your previous teleport or death location
+    aliases: [eback, return]
+    usage: /back [list|gui|<1-5>]
+  backgui:
+    description: Open your 5-location Back History GUI
+    aliases: [dback]
+    usage: /backgui
+  ewarp:
+    description: Directly teleport to a named warp (used by DeluxeMenus /warps GUI)
+    aliases: [swarp]
+    usage: /ewarp <name> [player]
+  setwarp:
+    description: Create or update a server warp
+    aliases: [createwarp]
+    usage: /setwarp <name>
+  delwarp:
+    description: Delete a server warp
+    aliases: [remwarp]
+    usage: /delwarp <name>
+  warplist:
+    description: List all server warps
+    usage: /warplist
+
+  # Flight & Movement
+  fly:
+    description: Toggle flight mode or customize your flight particle trail
+    aliases: [efly]
+    usage: /fly [player|trail]
+  speed:
+    description: Set your walk or fly speed (1-10)
+    aliases: [flyspeed, walkspeed]
+    usage: /speed <1-10|reset> [walk|fly] [player]
+  god:
+    description: Toggle invincibility mode
+    aliases: [godmode]
+    usage: /god [player]
+  top:
+    description: Teleport to the highest solid block above you
+    usage: /top
+  bottom:
+    description: Teleport to the lowest safe spot below you
+    usage: /bottom
+  jump:
+    description: Teleport to the block you are looking at
+    aliases: [j]
+    usage: /jump
+  tp:
+    description: Teleport to a player or teleport one player to another
+    aliases: [teleport, tpo]
+    usage: /tp <player> [target]
+  tphere:
+    description: Teleport a player directly to you
+    aliases: [s, tpohere]
+    usage: /tphere <player>
+  tppos:
+    description: Teleport to exact X Y Z coordinates
+    usage: /tppos <x> <y> <z> [world]
+  tpall:
+    description: Teleport all online players to you
+    usage: /tpall
+  tpoffline:
+    description: Teleport to an offline player's last logout location
+    usage: /tpoffline <player>
+  world:
+    description: Teleport to another loaded world
+    aliases: [worlds]
+    usage: /world <worldName>
+
+  # Vault Economy Suite
+  bal:
+    description: Check your or another player's balance
+    aliases: [balance, money, ebal, ebalance]
+    usage: /bal [player]
+  pay:
+    description: Send money to another player (supports 10k, 2.5m, 1b)
+    aliases: [epay]
+    usage: /pay <player> <amount>
+  paytoggle:
+    description: Toggle accepting incoming payments
+    usage: /paytoggle
+  payconfirm:
+    description: Toggle confirmation prompts for large payments
+    aliases: [payconfirmtoggle]
+    usage: /payconfirm
+  baltop:
+    description: View the richest players leaderboard or GUI
+    aliases: [balancetop, moneytop]
+    usage: /baltop [page|gui]
+  eco:
+    description: Admin economy management
+    aliases: [economy]
+    usage: /eco <give|take|set|reset> <player> [amount]
+  worth:
+    description: Check the configured worth of your held item
+    usage: /worth
+  setworth:
+    description: Set the worth price of your held item
+    usage: /setworth <price>
+
+  # Social, Messaging, AFK & Info
+  msg:
+    description: Send a private message to a player
+    aliases: [tell, w, m, pm, whisper, emsg]
+    usage: /msg <player> <message>
+  r:
+    description: Reply to your last private message
+    aliases: [reply, er, ereply]
+    usage: /r <message>
+  msgtoggle:
+    description: Toggle receiving private messages
+    usage: /msgtoggle
+  socialspy:
+    description: Staff spy on private messages
+    aliases: [sspy]
+    usage: /socialspy
+  afk:
+    description: Toggle AFK status
+    usage: /afk [reason]
+  nick:
+    description: Change your display nickname (supports colors/gradients for donors)
+    aliases: [nickname]
+    usage: /nick <name|off> [player]
+  mail:
+    description: Send and read offline player mail
+    aliases: [email]
+    usage: /mail <read|clear|send <player> <message>>
+  seen:
+    description: View when a player was last online and their last location
+    aliases: [eseen]
+    usage: /seen <player>
+  whois:
+    description: Inspect player profile, balance, world, flight, and IP (staff)
+    aliases: [ewhois]
+    usage: /whois <player>
+  ping:
+    description: Check your or another player's ping
+    aliases: [eping]
+    usage: /ping [player]
+  list:
+    description: View online players
+    aliases: [online, elist]
+    usage: /list
+  suicide:
+    description: End your character's life
+    usage: /suicide
+  rules:
+    description: Display the server rules
+    usage: /rules
+
+  # Donor & Admin Utilities
+  pv:
+    description: Open your Player Vaults menu or a specific vault (#1-#27)
+    aliases: [vault, vaults, chest, playervault, playervaults]
+    usage: /pv [number | rename <#> <name> | icon <#>]
+  heal:
+    description: Restore full health, hunger, and remove negative effects
+    aliases: [eheal]
+    usage: /heal [player]
+  feed:
+    description: Restore full hunger and saturation
+    aliases: [eat, efeed]
+    usage: /feed [player]
+  enderchest:
+    description: Open your portable Ender Chest (or inspect another player's for staff)
+    aliases: [ec, echest, eenderchest]
+    usage: /ec [player]
+  hat:
+    description: Wear the item in your hand as a hat
+    aliases: [ehat]
+    usage: /hat
+  condense:
+    description: Compact raw materials and ingots into blocks
+    aliases: [compact, econdense]
+    usage: /condense [hand|all]
+  near:
+    description: List nearby players with distance and compass direction
+    aliases: [enear]
+    usage: /near [radius]
+  nightvision:
+    description: Toggle clean permanent Night Vision
+    aliases: [nv, vision]
+    usage: /nv
+  smelt:
+    description: Instantly smelt ores, food, or blocks in hand or inventory
+    aliases: [esmelt]
+    usage: /smelt [hand|all]
+  rest:
+    description: Reset phantom insomnia timer
+    aliases: [insomnia]
+    usage: /rest
+  head:
+    description: Get a player's decorative head
+    aliases: [skull, playerhead]
+    usage: /head [player]
+  invsee:
+    description: Inspect another player's inventory (staff)
+    aliases: [einvsee]
+    usage: /invsee <player>
+  repair:
+    description: Repair held item or entire inventory
+    aliases: [fix, erepair, efix]
+    usage: /repair [hand|all]
+  trash:
+    description: Open a portable disposal trash bin
+    aliases: [disposal, bin]
+    usage: /trash
+  anvil:
+    description: Open a portable anvil
+    usage: /anvil
+  loom:
+    description: Open a portable loom
+    usage: /loom
+  grindstone:
+    description: Open a portable grindstone
+    usage: /grindstone
+  stonecutter:
+    description: Open a portable stonecutter
+    usage: /stonecutter
+  smithingtable:
+    description: Open a portable smithing table
+    aliases: [smithing]
+    usage: /smithingtable
+  cartographytable:
+    description: Open a portable cartography table
+    aliases: [cartography]
+    usage: /cartographytable
+  workbench:
+    description: Open a portable crafting table
+    aliases: [wb, ctable, eworkbench]
+    usage: /workbench
+  ext:
+    description: Extinguish fire on yourself or another player
+    aliases: [extinguish]
+    usage: /ext [player]
+  ptime:
+    description: Set your personal client time
+    usage: /ptime <day|night|noon|midnight|ticks|reset>
+  pweather:
+    description: Set your personal client weather
+    usage: /pweather <sun|storm|reset>
+  clearinventory:
+    description: Clear your or another player's inventory
+    aliases: [ci, clear]
+    usage: /clearinventory [player]
+  gamemode:
+    description: Change gamemode
+    aliases: [gm, egamemode]
+    usage: /gamemode <survival|creative|adventure|spectator> [player]
+  gmc:
+    description: Switch to Creative mode
+    usage: /gmc [player]
+  gms:
+    description: Switch to Survival mode
+    usage: /gms [player]
+  gma:
+    description: Switch to Adventure mode
+    usage: /gma [player]
+  gmsp:
+    description: Switch to Spectator mode
+    usage: /gmsp [player]
+  day:
+    description: Set world time to day
+    usage: /day
+  night:
+    description: Set world time to night
+    usage: /night
+  time:
+    description: Set world time
+    usage: /time <day|night|noon|midnight|ticks>
+  weather:
+    description: Change world weather
+    usage: /weather <sun|rain|thunder>
+  sun:
+    description: Clear world weather
+    usage: /sun
+  rain:
+    description: Set world weather to rain
+    usage: /rain
+  thunder:
+    description: Set world weather to thunder
+    usage: /thunder
+  exp:
+    description: View or manage player experience
+    aliases: [xp]
+    usage: /exp [show|give|set|take] [player] [amount]
+  enchant:
+    description: Enchant the item in your hand
+    usage: /enchant <enchantment> <level>
+  give:
+    description: Give an item to a player
+    aliases: [item, i]
+    usage: /give <player> <material> [amount]
+  sitakoessentials:
+    description: Admin control for SitakoEssentials (reload, migrate, info)
+    aliases: [se, sessentials]
+    usage: /se <reload|migrate|info>
+
+permissions:
+  sitakoessentials.*:
+    description: Full SitakoEssentials access
+    default: op
+  sitakoessentials.admin:
+    default: op
+  sitakoessentials.teleport.warmup.bypass:
+    default: op
+  sitakoessentials.sethome.unlimited:
+    default: op
+  sitakoessentials.fly:
+    default: op
+  sitakoessentials.fly.safelogin:
+    default: op
+  sitakoessentials.fly.trail:
+    default: op
+  sitakoessentials.fly.others:
+    default: op
+  sitakoessentials.tpa:
+    default: true
+  sitakoessentials.tpaccept:
+    default: true
+  sitakoessentials.tpdeny:
+    default: true
+  sitakoessentials.tpacancel:
+    default: true
+  sitakoessentials.tptoggle:
+    default: true
+  sitakoessentials.tpauto:
+    default: true
+  sitakoessentials.tpahere:
+    default: op
+  sitakoessentials.home:
+    default: true
+  sitakoessentials.sethome:
+    default: true
+  sitakoessentials.delhome:
+    default: true
+  sitakoessentials.renamehome:
+    default: true
+  sitakoessentials.back:
+    default: true
+  sitakoessentials.back.ondeath:
+    default: true
+  sitakoessentials.back.gui:
+    default: op
+  sitakoessentials.balance:
+    default: true
+  sitakoessentials.baltop:
+    default: true
+  sitakoessentials.pay:
+    default: true
+  sitakoessentials.paytoggle:
+    default: true
+  sitakoessentials.payconfirm:
+    default: true
+  sitakoessentials.eco:
+    default: op
+  sitakoessentials.worth:
+    default: true
+  sitakoessentials.setworth:
+    default: op
+  sitakoessentials.warp:
+    default: true
+  sitakoessentials.setwarp:
+    default: op
+  sitakoessentials.delwarp:
+    default: op
+  sitakoessentials.msg:
+    default: true
+  sitakoessentials.reply:
+    default: true
+  sitakoessentials.msgtoggle:
+    default: true
+  sitakoessentials.socialspy:
+    default: op
+  sitakoessentials.afk:
+    default: true
+  sitakoessentials.mail:
+    default: true
+  sitakoessentials.ping:
+    default: true
+  sitakoessentials.list:
+    default: true
+  sitakoessentials.rules:
+    default: true
+  sitakoessentials.suicide:
+    default: true
+  sitakoessentials.vault:
+    default: true
+  sitakoessentials.vaults.1:
+    default: true
+  sitakoessentials.vaults.unlimited:
+    default: op
+  sitakoessentials.vault.others:
+    default: op
+  sitakoessentials.vault.others.modify:
+    default: op
+  sitakoessentials.heal:
+    default: op
+  sitakoessentials.heal.others:
+    default: op
+  sitakoessentials.heal.nocooldown:
+    default: op
+  sitakoessentials.heal.combat.bypass:
+    default: op
+  sitakoessentials.feed:
+    default: op
+  sitakoessentials.feed.others:
+    default: op
+  sitakoessentials.feed.nocooldown:
+    default: op
+  sitakoessentials.enderchest:
+    default: op
+  sitakoessentials.enderchest.others:
+    default: op
+  sitakoessentials.enderchest.modify:
+    default: op
+  sitakoessentials.hat:
+    default: op
+  sitakoessentials.condense:
+    default: op
+  sitakoessentials.near:
+    default: op
+  sitakoessentials.nightvision:
+    default: op
+  sitakoessentials.smelt:
+    default: op
+  sitakoessentials.smelt.all:
+    default: op
+  sitakoessentials.smelt.nocooldown:
+    default: op
+  sitakoessentials.rest:
+    default: op
+  sitakoessentials.skull:
+    default: op
+  sitakoessentials.skull.nocooldown:
+    default: op
+  sitakoessentials.invsee:
+    default: op
+  sitakoessentials.invsee.modify:
+    default: op
